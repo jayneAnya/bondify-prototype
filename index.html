@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bondify – Prototype</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">🫶 Bondify</div>
+      <nav class="nav">
+        <a href="#/dashboard" class="nav-link">Dashboard</a>
+        <a href="#/movies" class="nav-link">Movies</a>
+        <a href="#/games" class="nav-link">Games</a>
+        <a href="#/notifications" class="nav-link">Notifications</a>
+        <a href="#/settings" class="nav-link">Settings</a>
+      </nav>
+    </header>
+
+    <main id="view"></main>
+  </div>
+
+  <template id="tpl-onboarding">
+    <section class="panel center">
+      <h1>Welcome to Bondify</h1>
+      <p>Shared experiences for couples, friends, and family.</p>
+      <div class="card stack">
+        <label>Display Name <input id="ob-name" placeholder="Jane"/></label>
+        <label>Relationship Type
+          <select id="ob-type">
+            <option value="couple">Couple</option>
+            <option value="friends">Friends</option>
+            <option value="family">Family</option>
+          </select>
+        </label>
+        <button id="ob-continue" class="btn primary">Continue</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-dashboard">
+    <section class="panel">
+      <h2>Dashboard</h2>
+      <div class="grid3">
+        <div class="card action">
+          <h3>Create Bond Room</h3>
+          <p>Start a private room and invite someone.</p>
+          <button id="btn-create-room" class="btn primary">Create</button>
+        </div>
+        <div class="card action">
+          <h3>Join Bond Room</h3>
+          <p>Enter a room code to join an existing session.</p>
+          <div class="hstack">
+            <input id="join-code" placeholder="ROOM123"/>
+            <button id="btn-join-room" class="btn">Join</button>
+          </div>
+        </div>
+        <div class="card action">
+          <h3>Upcoming Events</h3>
+          <ul id="events-list" class="list"></ul>
+          <button id="btn-new-event" class="btn">Schedule Movie Night</button>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-room">
+    <section class="room">
+      <aside class="sidebar">
+        <div class="room-header">
+          <div>
+            <div class="room-title">Bond Room: <span id="room-id"></span></div>
+            <div class="room-sub">Invite code: <code id="invite-code"></code></div>
+          </div>
+          <button id="btn-leave" class="btn small">Leave</button>
+        </div>
+        <div class="presence">
+          <h4>Presence</h4>
+          <ul id="presence-list" class="list small"></ul>
+        </div>
+        <div class="chat">
+          <h4>Chat</h4>
+          <div id="chat-log" class="chat-log"></div>
+          <div class="hstack">
+            <input id="chat-input" placeholder="Type a message"/>
+            <button id="chat-send" class="btn small">Send</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stage">
+        <div class="tabs hstack">
+          <button data-tab="video" class="tab active">🎬 Video</button>
+          <button data-tab="game" class="tab">🎮 Game</button>
+          <button data-tab="playlist" class="tab">🎵 Playlist</button>
+        </div>
+
+        <div id="tab-video" class="tabview active">
+          <div class="player">
+            <div class="screen" id="video-screen">
+              <div class="screen-art">Bondify Player<br/><small>(placeholder)</small></div>
+              <div class="time">Time: <span id="video-time">0.0</span>s</div>
+            </div>
+            <div class="controls hstack">
+              <button id="btn-play" class="btn">Play</button>
+              <button id="btn-pause" class="btn">Pause</button>
+              <input id="seek" type="range" min="0" max="600" value="0"/>
+              <span id="duration">/ 600s</span>
+            </div>
+          </div>
+          <p class="hint">Open this prototype in two tabs, join the same room code, and try Play/Pause/Seek — it stays in sync!</p>
+        </div>
+
+        <div id="tab-game" class="tabview">
+          <div class="game">
+            <div class="tictactoe" id="tictactoe"></div>
+            <p class="hint">Turns sync across tabs in the same room.</p>
+            <button id="game-reset" class="btn small">Reset Game</button>
+          </div>
+        </div>
+
+        <div id="tab-playlist" class="tabview">
+          <div class="card stack">
+            <div class="hstack">
+              <input id="pl-title" placeholder="Add title e.g., 'Rom-Com Night'"/>
+              <button id="pl-add" class="btn small">Add</button>
+            </div>
+            <ul id="playlist" class="list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-movies">
+    <section class="panel">
+      <h2>Movies</h2>
+      <div class="grid4" id="movie-grid"></div>
+      <p class="hint">Licensing placeholder. In production we’d fetch from Zype/Vimeo OTT.</p>
+    </section>
+  </template>
+
+  <template id="tpl-games">
+    <section class="panel">
+      <h2>Games</h2>
+      <div class="grid4" id="games-grid"></div>
+      <p class="hint">This prototype includes a built-in Tic-Tac-Toe. Others could embed or be custom.</p>
+    </section>
+  </template>
+
+  <template id="tpl-notifications">
+    <section class="panel">
+      <h2>Notifications</h2>
+      <ul id="notif-list" class="list"></ul>
+    </section>
+  </template>
+
+  <template id="tpl-settings">
+    <section class="panel">
+      <h2>Settings</h2>
+      <div class="card stack">
+        <label>Display Name <input id="set-name"/></label>
+        <label>Relationship Type
+          <select id="set-type">
+            <option value="couple">Couple</option>
+            <option value="friends">Friends</option>
+            <option value="family">Family</option>
+          </select>
+        </label>
+        <button id="set-save" class="btn primary">Save</button>
+      </div>
+      <div class="card">
+        <h3>Subscription</h3>
+        <p>Plan: <strong id="plan">Free (Prototype)</strong></p>
+      </div>
+      <div class="card">
+        <h3>Privacy</h3>
+        <ul class="list small">
+          <li>End-to-end voice planned (WebRTC)</li>
+          <li>Encrypted chat planned</li>
+          <li>GDPR toggles will appear here</li>
+        </ul>
+      </div>
+    </section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
